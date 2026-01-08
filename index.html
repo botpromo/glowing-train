@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PAISA WIN – Bet Demo</title>
+<style>
+body{margin:0;background:#0b1220;color:#fff;font-family:Arial}
+button{border:none;font-weight:600}
+.open{margin:20px;padding:14px;background:#22c55e;color:#000;border-radius:10px}
+
+.overlay{
+ position:fixed;inset:0;background:#0008;display:none
+}
+.sheet{
+ position:fixed;left:0;right:0;bottom:-100%;
+ background:#1f2937;border-radius:18px 18px 0 0;
+ padding:14px;transition:.3s
+}
+.sheet.show{bottom:0}
+
+.header{
+ background:#f59e0b;color:#000;
+ padding:12px;border-radius:12px;text-align:center
+}
+.header b{display:block}
+.select{background:#fff;border-radius:8px;padding:8px;margin-top:6px}
+
+.row{display:flex;gap:8px;margin-top:12px}
+.chip{
+ flex:1;background:#374151;color:#fff;
+ padding:10px;border-radius:8px;text-align:center
+}
+.chip.active{background:#f59e0b;color:#000}
+
+.qty{
+ display:flex;align-items:center;gap:12px;justify-content:center
+}
+.qty button{
+ width:36px;height:36px;border-radius:8px;
+ background:#f59e0b;color:#000;font-size:18px
+}
+
+.check{
+ margin-top:10px;font-size:14px;display:flex;gap:6px;align-items:center
+}
+
+.footer{
+ position:fixed;left:0;right:0;bottom:0;display:flex
+}
+.footer button{
+ flex:1;padding:14px;font-size:16px
+}
+.cancel{background:#111827;color:#9ca3af}
+.confirm{background:#f59e0b;color:#000}
+
+.success{
+ position:fixed;inset:0;display:none;
+ background:#0009;align-items:center;justify-content:center
+}
+.success div{
+ background:#22c55e;color:#000;
+ padding:20px;border-radius:14px;text-align:center
+}
+</style>
+</head>
+<body>
+
+<button class="open" onclick="openBet()">OPEN BET (Select Big)</button>
+
+<div class="overlay" id="ov" onclick="closeBet()"></div>
+
+<div class="sheet" id="sheet">
+  <div class="header">
+    <b>WinGo 1 Min</b>
+    <div class="select" id="selText">Select Big</div>
+  </div>
+
+  <div class="row">
+    <div class="chip active" onclick="setBase(1,this)">1</div>
+    <div class="chip" onclick="setBase(10,this)">10</div>
+    <div class="chip" onclick="setBase(100,this)">100</div>
+    <div class="chip" onclick="setBase(1000,this)">1000</div>
+  </div>
+
+  <div class="row qty">
+    <button onclick="dec()">−</button>
+    <span id="qty">1</span>
+    <button onclick="inc()">+</button>
+  </div>
+
+  <div class="row">
+    <div class="chip active" onclick="setMul(1,this)">x1</div>
+    <div class="chip" onclick="setMul(5,this)">x5</div>
+    <div class="chip" onclick="setMul(10,this)">x10</div>
+    <div class="chip" onclick="setMul(20,this)">x20</div>
+    <div class="chip" onclick="setMul(50,this)">x50</div>
+    <div class="chip" onclick="setMul(100,this)">x100</div>
+  </div>
+
+  <div class="check">
+    <input type="checkbox" checked>
+    <span>I agree <b>Pre-sale rules</b></span>
+  </div>
+</div>
+
+<div class="footer">
+  <button class="cancel" onclick="closeBet()">Cancel</button>
+  <button class="confirm" id="totalBtn">Total ₹1.00</button>
+</div>
+
+<div class="success" id="success">
+  <div>
+    <h3>Bet Success ✅</h3>
+    <p id="succText"></p>
+  </div>
+</div>
+
+<script>
+let base=1,qty=1,mul=1;
+
+function openBet(){
+ ov.style.display="block";
+ sheet.classList.add("show");
+ calc();
+}
+function closeBet(){
+ ov.style.display="none";
+ sheet.classList.remove("show");
+}
+
+function setBase(v,el){
+ base=v;activate(el);calc();
+}
+function setMul(v,el){
+ mul=v;activate(el);calc();
+}
+function activate(el){
+ let p=el.parentNode;
+ [...p.children].forEach(c=>c.classList.remove("active"));
+ el.classList.add("active");
+}
+function inc(){qty++;qtyEl().innerText=qty;calc()}
+function dec(){if(qty>1){qty--;qtyEl().innerText=qty;calc()}}
+function qtyEl(){return document.getElementById("qty")}
+
+function calc(){
+ let t=base*qty*mul;
+ totalBtn.innerText="Total ₹"+t.toFixed(2);
+}
+
+totalBtn.onclick=function(){
+ closeBet();
+ succText.innerText=totalBtn.innerText;
+ success.style.display="flex";
+ setTimeout(()=>success.style.display="none",2000);
+}
+</script>
+
+</body>
+</html>
